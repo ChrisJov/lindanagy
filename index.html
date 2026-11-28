@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#d9c8fb">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="format-detection" content="telephone=no">
+<title>생일 축하해, 나경아!</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gaegu:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-scene="welcome">
+
+<!-- Floating capybaras (welcome page only) / hearts / sparkles are created by script.js (see CONFIG.capybaras) -->
+<div id="bg"></div>
+<div id="fx"></div>
+<div id="magic"></div>
+
+<!-- MUTE / UNMUTE (appears once the music starts) -->
+<button id="btn-music" class="music-btn" aria-label="Mute music" title="Mute / unmute" hidden>🔊</button>
+
+<main id="stage">
+
+  <!-- ============ 1. WELCOME ============ -->
+  <section class="scene active" id="scene-welcome">
+    <div class="welcome">
+      <!-- REPLACE THIS IMAGE WITH YOUR OWN CAPYBARA PNG -->
+      <img class="hero-capy" src="capybara/capybara-2.png" alt="">
+      <h1>생일 축하해</h1>
+      <h1>Linda 나경!</h1>
+      <p class="sub">Happy Birthday, Linda ✦</p>
+      <button class="btn glow" id="btn-continue">CONTINUE →</button>
+    </div>
+  </section>
+
+  <!-- ============ 2. POKÉMON CAKE ============ -->
+  <section class="scene" id="scene-cake">
+    <div class="cake-wrap" id="cake">
+      <svg viewBox="0 0 400 420" class="cake-svg" aria-label="Pokémon birthday cake">
+        <!-- Cake is drawn here in SVG. Edit colours freely. -->
+        <ellipse cx="200" cy="385" rx="185" ry="26" fill="#9b7be0"/>
+        <ellipse cx="200" cy="378" rx="185" ry="24" fill="#e4d6ff"/>
+        <!-- bottom tier: lavender -->
+        <rect x="55" y="270" width="290" height="108" rx="24" fill="#c9b1f5"/>
+        <path d="M55 292 q0 -22 24 -22 h242 q24 0 24 22 q-14 20 -28 0 q-14 20 -28 0 q-14 20 -28 0 q-14 20 -28 0 q-14 20 -28 0 q-14 20 -28 0 q-14 20 -28 0 q-14 20 -28 0 q-14 20 -28 0 q-14 20 -30 0z" fill="#fff"/>
+        <!-- pokéballs -->
+        <g id="ball"><circle cx="200" cy="334" r="27" fill="#fff" stroke="#6d4fc2" stroke-width="4"/>
+          <path d="M173 334 a27 27 0 0 1 54 0z" fill="#ff7a93" stroke="#6d4fc2" stroke-width="4"/>
+          <line x1="173" y1="334" x2="227" y2="334" stroke="#6d4fc2" stroke-width="5"/>
+          <circle cx="200" cy="334" r="8.5" fill="#fff" stroke="#6d4fc2" stroke-width="4"/></g>
+        <use href="#ball" transform="translate(100 346) scale(.62) translate(-200 -334)"/>
+        <use href="#ball" transform="translate(300 346) scale(.62) translate(-200 -334)"/>
+        <!-- middle tier: cream -->
+        <rect x="92" y="190" width="216" height="92" rx="22" fill="#fff6e4"/>
+        <path d="M92 210 q0 -20 22 -20 h172 q22 0 22 20 q-12 18 -24 0 q-12 18 -24 0 q-12 18 -24 0 q-12 18 -24 0 q-12 18 -24 0 q-12 18 -24 0 q-12 18 -24 0 q-12 18 -22 0z" fill="#ffdcec"/>
+        <g fill="#ffcf4a" stroke="#e79b12" stroke-width="2.5" stroke-linejoin="round">
+          <path d="M122 232 l14 -4 -6 12 12 -3 -18 24 4 -16 -11 3z" transform="translate(0 -4)"/>
+          <path d="M278 232 l-14 -4 6 12 -12 -3 18 24 -4 -16 11 3z" transform="translate(0 -4)"/></g>
+        <text x="200" y="262" text-anchor="middle" font-size="16" fill="#8a6bd8" font-family="Jua, sans-serif">Happy Linda's Day!</text>
+        <!-- top tier: Pikachu yellow -->
+        <rect x="128" y="120" width="144" height="80" rx="20" fill="#ffe27a"/>
+        <path d="M128 140 q0 -20 20 -20 h104 q20 0 20 20 q-12 16 -24 0 q-12 16 -24 0 q-12 16 -24 0 q-12 16 -24 0 q-12 16 -24 0z" fill="#fff"/>
+        <circle cx="178" cy="166" r="5.5" fill="#4a3a72"/><circle cx="222" cy="166" r="5.5" fill="#4a3a72"/>
+        <circle cx="180" cy="164" r="1.8" fill="#fff"/><circle cx="224" cy="164" r="1.8" fill="#fff"/>
+        <circle cx="156" cy="178" r="9" fill="#ff7a93"/><circle cx="244" cy="178" r="9" fill="#ff7a93"/>
+        <path d="M192 176 q8 8 16 0" stroke="#4a3a72" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <!-- candle -->
+        <rect x="193" y="82" width="14" height="40" rx="4" fill="#ff9ec5"/>
+        <path d="M193 94 l14 -6 M193 106 l14 -6 M193 118 l14 -6" stroke="#fff" stroke-width="4"/>
+        <rect x="199" y="74" width="2.5" height="9" rx="1" fill="#4a3a72"/>
+        <!-- sprinkles -->
+        <g stroke-linecap="round" stroke-width="4"><path d="M80 300 l7 -3" stroke="#ffe27a"/><path d="M312 296 l7 3" stroke="#fff"/><path d="M150 304 l6 4" stroke="#ff9ec5"/><path d="M250 302 l6 -4" stroke="#ffe27a"/><path d="M110 236 l5 4" stroke="#c9b1f5"/><path d="M292 244 l5 -4" stroke="#c9b1f5"/></g>
+      </svg>
+
+      <!-- THE CLICKABLE FLAME (not a button): see #flame in style.css / script.js -->
+      <div id="flame" role="button" tabindex="0" aria-label="Blow out the candle">
+        <div class="flame-body"></div>
+      </div>
+      <div class="tap-hint" id="tap-hint">tap the flame</div>
+    </div>
+    <p class="cake-text" id="cake-text">Make a wish and blow the candle!</p>
+  </section>
+
+  <!-- ============ 3. BIRTHDAY BOOK ============ -->
+  <section class="scene" id="scene-book">
+    <div class="book-area" id="book-area">
+      <div class="book shut closed-state" id="book">
+        <div class="spine"></div>
+        <!-- pages are generated by script.js (buildBook) from CONFIG -->
+        <button class="corner l" id="corner-l" aria-label="Previous page"></button>
+        <button class="corner r" id="corner-r" aria-label="Next page"></button>
+      </div>
+    </div>
+    <div class="book-ui hidden" id="book-ui">
+      <button class="btn small" id="btn-prev">← PREVIOUS PAGE</button>
+      <span class="counter" id="counter">Page 1 / 11</span>
+      <button class="btn small glow" id="btn-next">NEXT PAGE →</button>
+    </div>
+    <p class="book-note" id="book-note">Tap the book to open it ✦</p>
+  </section>
+
+  <!-- ============ 4. GIFT ============ -->
+  <section class="scene" id="scene-gift">
+    <div class="gift-stage" id="gift-stage">
+      <div class="gift" id="gift" role="button" tabindex="0" aria-label="Open the gift">
+        <div class="gift-glow"></div>
+        <div class="gift-body"><i class="rib-v"></i><i class="rib-h"></i></div>
+        <div class="gift-lid"><i class="rib-v"></i>
+          <div class="bow"><b class="loop a"></b><b class="loop b"></b><b class="tail a"></b><b class="tail b"></b><b class="knot"></b></div>
+        </div>
+      </div>
+      <p class="gift-text" id="gift-text">One last surprise for you! 🎁</p>
+      <p class="tap-hint2" id="gift-hint">tap the gift</p>
+    </div>
+
+    <!-- BIRTHDAY CARD (revealed after the gift opens) -->
+    <article class="card" id="card">
+      <img class="card-capy cc1" src="capybara/capybara-2.png" alt="">
+      <img class="card-capy cc2" src="capybara/capybara-3.png" alt="">
+      <h2 id="card-title"></h2>
+      <!-- REPLACE: gift/gift-photo.jpg -->
+      <img class="card-photo" id="card-photo" src="gift/gift-photo.jpg" alt="Birthday photo">
+      <div class="card-letter" id="card-letter"></div>
+      <button class="btn small" id="btn-replay">START OVER ↺</button>
+    </article>
+  </section>
+
+</main>
+<script src="script.js"></script>
+</body>
+</html>
